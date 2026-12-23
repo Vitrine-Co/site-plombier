@@ -104,11 +104,24 @@ Limite de la recherche : les 15 sites de `recherche.md` n'ont pas pu être ouver
 - **À vérifier :** dureté de l'eau de Castres et de Mazamet (source : Selectra), et règles d'affichage des prix (arrêté du 24 janvier 2017).
 - **À essayer sur un vrai téléphone :** l'ouverture des boutons e-mail et SMS.
 
+## Refonte du design : « Ça fuit où ? »
+
+Demande du client après mise en ligne : le design « carreau » n'est pas assez professionnel ni assez beau face à Piston Noir. Tout ce qui précède décrit l'ancienne version, y compris les notes : **cette version n'a pas été notée par un juge indépendant.**
+
+- **Idée :** une maison castraise en coupe, la nuit. Chaque pièce éclairée montre une panne. La toucher éteint les autres et ouvre une fiche : le geste à faire, le prix, la durée. Le dessin sert de menu, ce n'est pas un décor.
+- **Palette :** nuit `#0F272B`, brique `#A2432B`, sapin `#1F5A57`, cuisine `#F3DDAF`, jour `#F4F6F3`. Le jaune `#FFC93C` est réservé à la lumière, aux délais et à l'appel.
+- **Police :** Mona Sans variable (licence OFL, `fonts/LICENCE-mona-sans.txt`), un seul fichier.
+- **Appel :** numéro visible en permanence, dans la barre du bas sur mobile et dans l'en-tête sur ordinateur.
+- **Zone :** réseau de tuyaux partant de Castres, avec le délai de chaque commune. C'est un schéma, pas une carte à l'échelle. La liste complète reste lisible par les lecteurs d'écran.
+- **Textes, tarifs, avis, mentions :** repris de la version précédente, à quelques mots près.
+- **Contrôles faits :** aucun débordement de 320 à 1920 px, 7 fiches ouvertes à 8 tailles d'écran, clavier et Échap, version sans JavaScript, formulaire avec et sans clé (envoi intercepté, rien de réel envoyé), contrastes d'au moins 4,5 sur fond uni, 404.
+- **Limite :** à 320 x 568, la fiche « Plus d'eau chaude » recouvre 3 px du bas de la pièce.
+
 ## À reporter dans le Hub (non fait)
 
-Le Hub n'a pas été ouvert. Points à revoir une fois la branche publiée :
+Le Hub n'a pas été ouvert. Points à revoir une fois cette version publiée :
 
-- **Carte du site :** nouveau nom « Rémi Cabanel, plombier à Castres », nouvelle vignette (`_refonte/captures/1440-fold.webp` ou `partage.jpg`), nouvelle description. Proposition : « Un carreau se dépose, le tuyau apparaît, le prix aussi. »
-- **`realisations/plombier-pro.html` :** nom, captures mobile et ordinateur, palette (vert bouteille `#12372F`, vert d'eau `#BFD8CC`, rose `#E9B7B4`, jaune `#F2C230`), polices (Familjen Grotesk, Golos Text), liste des fonctions (pannes chiffrées, statut calculé, délais par commune, devis).
+- **Carte du site :** nom « Rémi Cabanel, plombier à Castres », vignette `partage.jpg` ou `_refonte/captures/1440-fold.webp`. Proposition de description : « Une maison en coupe : on touche la pièce qui fuit, on lit quoi faire et combien ça coûte. »
+- **`realisations/plombier-pro.html` :** nom, captures, palette et police ci-dessus, fonctions (pannes chiffrées, statut calculé, délais par commune, devis).
 - **À retirer :** toute mention de l'animation Lottie, de Formspree, de « Plombier Pro » et de l'ancien slogan.
 - **Adresse du site :** inchangée.

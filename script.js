@@ -97,44 +97,43 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     $('.avis-plus').focus({ preventScroll: true });
   });
 
-  /* ---- Le mur : un seul carreau déposé à la fois ---- */
-  const grille = $('.grille');
-  if (grille) {
-    const carreaux = $$('button.carreau', grille);
-    const panneau = b => document.getElementById(b.getAttribute('aria-controls'));
-    const ouvert = () => carreaux.find(b => b.getAttribute('aria-expanded') === 'true');
-    const regler = choisi => carreaux.forEach(b => {
-      b.setAttribute('aria-expanded', b === choisi);
-      panneau(b).classList.toggle('ouvert', b === choisi);
-    });
-    regler(ouvert());
-
-    const choisir = b => {
-      const deja = b === ouvert();
-      if (deja && large.matches) return;
-      const avant = b.getBoundingClientRect().top;
-      grille.classList.add('anime');
-      regler(deja ? null : b);
-      // Le panneau précédent se referme au-dessus : le carreau touché ne doit pas bouger.
-      const ecart = b.getBoundingClientRect().top - avant;
-      if (Math.abs(ecart) > 1) scrollBy({ top: ecart, behavior: 'instant' });
-      if (deja || large.matches) return;
-      const bas = $('.detail', panneau(b)).getBoundingClientRect().bottom + 16;
-      const depasse = bas - (innerHeight - $('.barre').offsetHeight);
-      const entete = $('.entete'), collant = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
-      const possible = b.getBoundingClientRect().top - 12 - collant;
-      if (depasse > 0) scrollBy({ top: Math.min(depasse, possible), behavior: calme.matches ? 'instant' : 'smooth' });
+  /* ---- La maison : toucher une pièce l'allume et ouvre sa fiche ---- */
+  const scene = $('.scene');
+  if (scene) {
+    const zones = $$('button.zone', scene), cadre = $('.hero-in');
+    const fiche = z => document.getElementById(z.getAttribute('aria-controls'));
+    const ouverte = () => zones.find(z => z.getAttribute('aria-expanded') === 'true');
+    const montrer = choisie => {
+      zones.forEach(z => {
+        z.setAttribute('aria-expanded', z === choisie);
+        fiche(z).classList.toggle('ouverte', z === choisie);
+      });
+      scene.classList.toggle('choisie', !!choisie);
+      cadre.classList.toggle('choisie-in', !!choisie);
+      $$('.piece', scene).forEach(p => p.classList.toggle('on', !!choisie && p.dataset.p === choisie.dataset.p));
     };
-    carreaux.forEach(b => b.addEventListener('click', () => choisir(b)));
-    document.addEventListener('keydown', e => {
-      const b = ouvert();
-      if (e.key === 'Escape' && b && !large.matches && grille.contains(document.activeElement)) {
-        const dansPanneau = panneau(b).contains(document.activeElement);
-        regler(null);
-        if (dansPanneau) b.focus();
-      }
+    const fermer = () => { const z = ouverte(); montrer(null); if (z) z.focus({ preventScroll: true }); };
+    zones.forEach(z => z.addEventListener('click', () => {
+      if (z === ouverte()) { montrer(null); return; }
+      montrer(z);
+      if (large.matches) return;
+      // Petit écran : la fiche monte du bas, la pièce touchée reste visible au-dessus.
+      const haut = $('.entete').offsetHeight + 8, r = z.getBoundingClientRect();
+      const libre = innerHeight - fiche(z).offsetHeight - $('.barre').offsetHeight - 8;
+      const cible = Math.max(haut, Math.min(r.top, libre - r.height));
+      if (Math.abs(r.top - cible) > 2) scrollBy({ top: r.top - cible, behavior: calme.matches ? 'instant' : 'smooth' });
+    }));
+    $$('.fermer').forEach(x => x.addEventListener('click', fermer));
+    $$('.fiche .actions a').forEach(l => l.addEventListener('click', () => { if (l.hash) montrer(null); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ouverte()) fermer(); });
+    // Petit écran : la fiche se range dès que la maison sort de l'écran.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !large.matches && ouverte()) montrer(null); }).observe(scene);
+    // « Devis » dans la barre reprend la panne de la fiche ouverte.
+    const versDevis = $('.barre-devis');
+    if (versDevis) versDevis.addEventListener('click', () => {
+      const z = ouverte();
+      if (z) { $('[data-nature]', fiche(z)).dispatchEvent(new Event('choix')); montrer(null); }
     });
-    large.addEventListener('change', () => { if (large.matches && !ouvert()) regler(carreaux[0]); });
   }
 
   /* ---- Formulaire ---- */
@@ -156,11 +155,11 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     tactile.addEventListener('change', proposerSms);
   }
 
-  $$('[data-nature]').forEach(a => a.addEventListener('click', () => {
+  $$('[data-nature]').forEach(a => ['click', 'choix'].forEach(t => a.addEventListener(t, () => {
     champs.nature.value = a.dataset.nature.replace(/\u00a0/g, ' ');
     if (!champs.nature.value) champs.nature.value = a.dataset.nature;
     if (champs.nature.closest('.faux')) verifier(champs.nature);
-  }));
+  })));
 
   const REGLES = {
     nom: c => c.value.trim().length > 1,
