@@ -68,29 +68,23 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     document.addEventListener('visibilitychange', () => document.hidden || afficherStatut());
   }
 
-  /* ---- Menu : un seul panneau, ouvert par le bouton du haut ou celui de la barre ---- */
-  const btnHaut = $('.btn-menu'), btnBas = $('.barre-menu'), menu = $('#menu');
-  if (btnHaut && btnBas && menu) {
-    const boutons = [btnHaut, btnBas], reste = $$('main, .pied');
-    let source = btnHaut;
+  /* ---- Menu : un bouton, un panneau ---- */
+  const btnMenu = $('.btn-menu'), menu = $('#menu');
+  if (btnMenu && menu) {
+    const reste = $$('main, .pied');
     const basculer = (ouvert, rendreFocus) => {
       menu.hidden = !ouvert;
-      menu.classList.toggle('bas', ouvert && source === btnBas);
-      boutons.forEach(b => { b.setAttribute('aria-expanded', ouvert); b.textContent = ouvert ? 'Fermer' : 'Menu'; });
+      btnMenu.setAttribute('aria-expanded', ouvert);
+      $('.btn-menu-mot', btnMenu).textContent = ouvert ? 'Fermer' : 'Menu';
+      document.documentElement.classList.toggle('menu-ouvert', ouvert);
       reste.forEach(e => { e.inert = ouvert; });
-      if (rendreFocus) source.focus({ preventScroll: true });
+      if (rendreFocus) btnMenu.focus({ preventScroll: true });
     };
-    boutons.forEach(b => b.addEventListener('click', () => {
-      if (!menu.hidden) { basculer(false); return; }
-      source = b;
-      basculer(true);
-      // Le panneau est loin du bouton du bas dans l'ordre de lecture : on y amène le focus.
-      if (b === btnBas) $('a', menu).focus({ preventScroll: true });
-    }));
+    btnMenu.addEventListener('click', () => basculer(menu.hidden));
     menu.addEventListener('click', e => { if (e.target.closest('a')) basculer(false); });
-    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu, .btn-menu, .barre-menu')) basculer(false); });
+    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu, .btn-menu')) basculer(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.stopImmediatePropagation(); basculer(false, true); } });
-    // Changement de disposition : la barre ou le bouton du haut peut disparaître.
+    // Changement de disposition : le bouton peut disparaître.
     ['(min-width: 600px)', '(min-width: 1100px)'].forEach(q => matchMedia(q).addEventListener('change', () => basculer(false)));
   }
 
