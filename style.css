@@ -142,7 +142,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 .pastille.ouverte { background: var(--ouvert); border-color: var(--ouvert); }
 .delai { margin-top: 6px; font-size: 16px; }
 .hero-actions { margin-top: 14px; }
-.hero-actions .lien { margin-top: 12px; }
+.hero-actions .lien { margin-top: 4px; }
+.reperes { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--texte2); }
 
 /* Le mur */
 .mur { background: var(--eau); padding-block: 48px; }
@@ -305,6 +306,11 @@ figure > figcaption { font-size: 15px; line-height: 1.45; }
 .champ :is(input, select, textarea):focus-visible { outline: 3px solid var(--vert); outline-offset: 0; }
 .erreur { padding: 8px 14px 12px; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--erreur); }
 .champ.faux { box-shadow: inset 0 0 0 2px var(--erreur); }
+/* En erreur : libellé, message, puis la saisie, sans vide entre les deux premiers. */
+.champ.faux:not(.accord) > label { position: static; padding: 12px 14px 0; pointer-events: auto; }
+.champ.faux:not(.accord) > .erreur { padding: 2px 14px 0; }
+.champ.faux:not(.accord) > :is(input, select) { order: 1; height: 46px; padding-top: 6px; padding-bottom: 10px; margin-top: auto; background-position-y: 18px; }
+.champ.faux:not(.accord) > :is(input, select):focus-visible { outline-offset: -3px; }
 .accord { padding: 12px 14px; }
 .accord label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; min-height: 44px; font-size: 16px; line-height: 1.4; cursor: pointer; }
 .accord input { width: 24px; height: 24px; margin: 0; accent-color: var(--vert); }
@@ -427,6 +433,9 @@ figure > figcaption { font-size: 15px; line-height: 1.45; }
   .coordonnees li:not(.c-tel) { display: block; padding: 5px 0; }
 }
 
+@media (max-width: 359px) and (max-height: 700px), (max-width: 599px) and (max-height: 600px) {
+  .reperes { display: none; }
+}
 /* Téléphones courts : la photo cède de la hauteur pour que le bouton d'appel reste au-dessus de la barre. */
 @media (max-width: 599px) and (max-height: 700px) {
   .hero-photo { height: clamp(150px, calc(100vh - 460px), 248px); }
@@ -497,9 +506,18 @@ figure > figcaption { font-size: 15px; line-height: 1.45; }
   .js .demi-g { grid-area: 2 / 1; } .js .c4 { grid-area: 2 / 2 / 3 / 4; } .js .c5 { grid-area: 2 / 4 / 3 / 6; } .js .demi-d { grid-area: 2 / 6; }
   .js .c6 { grid-area: 3 / 1 / 4 / 3; } .js .c7 { grid-area: 3 / 3 / 4 / 5; } .js .c8 { grid-area: 3 / 5 / 4 / 7; }
   .js .panneau { grid-area: 1 / 7 / 4 / 8; display: flex; flex-direction: column; padding: 28px; }
+  /* La hauteur libre montre la cavité du carreau ouvert, pas un aplat vide. */
+  .js .panneau::before {
+    content: ""; flex: 1 1 0; margin: -28px -28px 24px; border-bottom: 6px solid var(--joint);
+    background: var(--creux) var(--cav) 40% 0 / cover no-repeat;
+  }
+  .js #p-aureole::before { display: none; }
+  #p-evier { --cav: url("images/cavite-evier.webp"); } #p-chasse { --cav: url("images/cavite-chasse.webp"); }
+  #p-bouche { --cav: url("images/cavite-bouche.webp"); } #p-chauffe-eau { --cav: url("images/cavite-chauffe-eau.webp"); }
+  #p-robinet { --cav: url("images/cavite-robinet.webp"); } #p-baignoire { --cav: url("images/cavite-baignoire.webp"); }
   .js .panneau .faire { padding-bottom: 18px; }
-  .js .panneau .prix { margin-top: auto; padding-top: 22px; border-top: 1px solid #2F5F53; }
-  .js .panneau .actions { margin-top: auto; padding-top: 22px; }
+  .js .panneau .prix { margin-top: 0; padding-top: 22px; border-top: 1px solid #2F5F53; }
+  .js .panneau .actions { margin-top: 0; padding-top: 22px; }
   .sans-js .grille { grid-template-columns: 1fr 2fr; } .sans-js .carreau, .sans-js .panneau { grid-column: auto; } .sans-js .demi { display: none; }
   .prix { font-size: 52px; margin-top: 22px; }
   .prix-long { font-size: 40px; }
@@ -551,11 +569,11 @@ figure > figcaption { font-size: 15px; line-height: 1.45; }
   .formulaire, .retour .echec, .retour .recu { margin-inline: 0; }
   .devis-cote { margin: 0; padding: 36px 36px 32px; display: flex; flex-direction: column; }
   .devis-cote h3 { font-size: 28px; }
-  .coordonnees { margin-top: 20px; }
-  .coordonnees li { padding: 9px 0; }
+  .coordonnees { margin-top: 20px; flex: 1; display: flex; flex-direction: column; }
+  .coordonnees li { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 10px 0; border-top: 1px solid #2F5F53; }
   .coordonnees a { font-size: 22px; }
   .coordonnees .c-tel a { font-size: 52px; min-height: 60px; }
-  .rappel { display: block; margin-top: auto; padding-top: 24px; }
+  .rappel { display: block; padding-top: 16px; border-top: 1px solid #2F5F53; }
   .rappel dl { margin-top: 8px; }
   .rappel div { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 9px 0; border-top: 1px solid #2F5F53; }
   .rappel dt { font: 700 22px/1.2 var(--titre); }
@@ -579,6 +597,10 @@ figure > figcaption { font-size: 15px; line-height: 1.45; }
   .nav-large { align-items: center; gap: 28px; font-weight: 500; font-size: 16px; }
   .nav-large a:not(.nav-tel) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; text-decoration: none; }
   .nav-large a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+
+@media (min-width: 1100px) and (max-width: 1239px) {
+  .nav-large { gap: 14px; font-size: 15px; white-space: nowrap; }
 }
 
 /* Sous 900 px : trois avis d'abord, les autres à la demande. */

@@ -155,8 +155,11 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     boutonSms.remove();
     bouton.textContent = 'Envoyer la demande';
   } else {
-    boutonSms.hidden = false;
-    $('.mode-sms').hidden = false;
+    // Le SMS n'est proposé que là où il peut partir : téléphone ou tablette.
+    const tactile = matchMedia('(pointer: coarse)');
+    const proposerSms = () => { boutonSms.hidden = $('.mode-sms').hidden = !tactile.matches; };
+    proposerSms();
+    tactile.addEventListener('change', proposerSms);
   }
 
   $$('[data-nature]').forEach(a => a.addEventListener('click', () => {
@@ -172,10 +175,13 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     nature: c => c.value !== '',
     consentement: c => c.checked
   };
+  const INCOMPLET = $('#e-telephone').textContent;
   function verifier(c) {
     if (!REGLES[c.name]) return true;
     const ok = REGLES[c.name](c);
-    $('#e-' + c.name).hidden = ok;
+    const message = $('#e-' + c.name);
+    if (c.name === 'telephone' && !ok) message.textContent = c.value.trim() ? INCOMPLET : 'Il me faut un numéro pour vous rappeler.';
+    message.hidden = ok;
     c.closest('.champ').classList.toggle('faux', !ok);
     if (ok) c.removeAttribute('aria-invalid'); else c.setAttribute('aria-invalid', 'true');
     return ok;

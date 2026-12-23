@@ -64,3 +64,51 @@ Objectif : note du plombier ≥ Piston Noir dans la même session de jugement, e
 - **Raison :** ce qui manque encore (visage de l'artisan, vrais chantiers, envoi direct) dépend de vraies données, pas d'un tour de plus.
 - **Retouches avant le juge :** preuve de prix et d'assurance dans le premier écran, « Devis » dans la navigation desktop, bouton SMS masqué sur ordinateur, message d'erreur du téléphone vide, vides des panneaux desktop.
 
+## Juge final, passage 1 (juge neuf, deux sites dans la même passe)
+
+| Critère | Piston Noir | Plombier |
+|---|---|---|
+| 1. Première impression | 7 | 8 |
+| 2. Confiance | 4 | 6 |
+| 3. Effet IA | 9 | 8 |
+| 4. Sur-mesure | 9 | 8 |
+| 5. Beauté | 7 | 8 |
+| 6. Style et cohérence | 9 | 8 |
+| 7. Praticité | 8 | 9 |
+| 8. Mobile | 8 | 8 |
+| 9. Textes | 8 | 9 |
+| 10. Technique | 6 | 8 |
+| **Total** | **75/100** | **80/100** |
+
+- **Résultat :** objectif atteint (80 ≥ 78 et 80 ≥ 75) au premier passage. Les passages 2 et 3 n'ont pas eu lieu.
+- **Où Piston Noir reste devant :** effet IA, sur-mesure et cohérence, d'un point chacun.
+- **Version livrée :** celle que le juge a notée, sans retouche ensuite. Les petites retouches faites entre le tour 3 et le juge ont été contrôlées par le Codeur, pas par le Relecteur.
+
+## Les 3 directions
+
+Une seule a été construite. La règle prévoyait de changer de direction après deux tours sans hausse, ce qui n'est pas arrivé (80, 80, 84).
+
+1. **« Un carreau, pas le mur » : retenue.** Une promesse commerciale concrète, comprise en une seconde, qui s'appuie sur de vraies photos et ne ressemble pas à Piston Noir.
+2. **« Du compteur au robinet » : non essayée.** Le tuyau qui défile est attendu et risquait de tourner au schéma technique, proche de Piston Noir.
+3. **« Chaud, froid » : non essayée.** Le code rouge et bleu est le plus courant du chauffage.
+
+Limite de la recherche : les 15 sites de `recherche.md` n'ont pas pu être ouverts depuis cette session. Les observations viennent d'extraits de recherche.
+
+## Reste à faire avant une mise en ligne
+
+- **Clé Web3Forms :** à coller dans `CLE_WEB3FORMS`, en tête de `script.js`. Le bouton d'envoi direct apparaît alors tout seul. Sans clé, le site prépare un e-mail ou un SMS dans la messagerie du visiteur.
+- **E-mail `contact@cabanel-plombier.fr` :** adresse inventée, domaine non vérifié. À remplacer avant de publier, sinon les messages des visiteurs partiraient vers une adresse que personne ne contrôle ici.
+- **Avis et données légales :** avis, SIRET, assureur, contrat et médiateur sont inventés. Seule la ligne du pied de page dit « site de démonstration », comme demandé. Le juge conseille de le signaler aussi près des avis et dans les mentions légales.
+- **Identité :** Rémi Cabanel et le 9 rue des Faïenciers sont fictifs (existence de la rue non vérifiée). Les numéros sont pris dans les plages que l'Arcep réserve à la fiction. La clé du SIRET est volontairement fausse.
+- **Photos :** ce sont des images Unsplash, signalées comme illustrations. Un portrait, un fourgon et de vrais chantiers feraient monter la note de confiance. Pages sources, licences et la plupart des auteurs restent à vérifier.
+- **À vérifier :** dureté de l'eau de Castres et de Mazamet (source : Selectra), et règles d'affichage des prix (arrêté du 24 janvier 2017).
+- **À essayer sur un vrai téléphone :** l'ouverture des boutons e-mail et SMS.
+
+## À reporter dans le Hub (non fait)
+
+Le Hub n'a pas été ouvert. Points à revoir une fois la branche publiée :
+
+- **Carte du site :** nouveau nom « Rémi Cabanel, plombier à Castres », nouvelle vignette (`_refonte/captures/1440-fold.webp` ou `partage.jpg`), nouvelle description. Proposition : « Un carreau se dépose, le tuyau apparaît, le prix aussi. »
+- **`realisations/plombier-pro.html` :** nom, captures mobile et ordinateur, palette (vert bouteille `#12372F`, vert d'eau `#BFD8CC`, rose `#E9B7B4`, jaune `#F2C230`), polices (Familjen Grotesk, Golos Text), liste des fonctions (pannes chiffrées, statut calculé, délais par commune, devis).
+- **À retirer :** toute mention de l'animation Lottie, de Formspree, de « Plombier Pro » et de l'ancien slogan.
+- **Adresse du site :** inchangée.
