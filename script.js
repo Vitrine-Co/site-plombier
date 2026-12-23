@@ -47,7 +47,7 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     const jour = Date.UTC(p.year, p.month - 1, p.day), min = p.hour * 60 + p.minute, type = typeDeJour(jour);
     const plage = HORAIRES[type].find(([a, b]) => min >= a && min < b);
     if (plage) return { type, ouvert: true, texte: `Ouvert jusqu’à ${heure(plage[1])}` };
-    if (type === 'semaine' && min >= 720 && min < 810) return { type, texte: `Pause déjeuner, reprise à ${heure(810)}` };
+    if (type === 'semaine' && min >= 720 && min < 810) return { type, texte: `Pause jusqu’à ${heure(810)}, sauf pour les fuites` };
     if (min >= 420 && min < 1260) return { type, texte: `Fermé, sauf pour les fuites jusqu’à ${heure(1260)}` };
     return { type, texte: `Fermé, je décroche pour les fuites à ${heure(420)}` };
   }
@@ -68,23 +68,40 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     document.addEventListener('visibilitychange', () => document.hidden || afficherStatut());
   }
 
-  /* ---- Menu ---- */
-  const btnMenu = $('.btn-menu'), menu = $('#menu');
-  if (btnMenu && menu) {
-    const reste = $$('main, .pied');
+  /* ---- Menu : un seul panneau, ouvert par le bouton du haut ou celui de la barre ---- */
+  const btnHaut = $('.btn-menu'), btnBas = $('.barre-menu'), menu = $('#menu');
+  if (btnHaut && btnBas && menu) {
+    const boutons = [btnHaut, btnBas], reste = $$('main, .pied');
+    let source = btnHaut;
     const basculer = (ouvert, rendreFocus) => {
       menu.hidden = !ouvert;
-      btnMenu.setAttribute('aria-expanded', ouvert);
-      btnMenu.textContent = ouvert ? 'Fermer' : 'Menu';
+      menu.classList.toggle('bas', ouvert && source === btnBas);
+      boutons.forEach(b => { b.setAttribute('aria-expanded', ouvert); b.textContent = ouvert ? 'Fermer' : 'Menu'; });
       reste.forEach(e => { e.inert = ouvert; });
-      if (rendreFocus) btnMenu.focus();
+      if (rendreFocus) source.focus({ preventScroll: true });
     };
-    btnMenu.addEventListener('click', () => basculer(menu.hidden));
+    boutons.forEach(b => b.addEventListener('click', () => {
+      if (!menu.hidden) { basculer(false); return; }
+      source = b;
+      basculer(true);
+      // Le panneau est loin du bouton du bas dans l'ordre de lecture : on y amène le focus.
+      if (b === btnBas) $('a', menu).focus({ preventScroll: true });
+    }));
     menu.addEventListener('click', e => { if (e.target.closest('a')) basculer(false); });
-    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.entete')) basculer(false); });
+    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu, .btn-menu, .barre-menu')) basculer(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.stopImmediatePropagation(); basculer(false, true); } });
-    matchMedia('(min-width: 1100px)').addEventListener('change', () => basculer(false));
+    // Changement de disposition : la barre ou le bouton du haut peut disparaître.
+    ['(min-width: 600px)', '(min-width: 1100px)'].forEach(q => matchMedia(q).addEventListener('change', () => basculer(false)));
   }
+
+  /* ---- Avis : trois visibles sur petit écran ---- */
+  const voir = $('.voir-avis');
+  if (voir) voir.addEventListener('click', () => {
+    $('.avis-suite').classList.add('tout');
+    voir.setAttribute('aria-expanded', 'true');
+    voir.hidden = true;
+    $('.avis-plus').focus({ preventScroll: true });
+  });
 
   /* ---- Le mur : un seul carreau déposé à la fois ---- */
   const grille = $('.grille');

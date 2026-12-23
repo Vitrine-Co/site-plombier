@@ -16,11 +16,32 @@
 <script>document.documentElement.className = 'js';</script>
 <script src="/site-plombier/script.js" defer></script>
 </head>
-<body class="p404">
-<header class="entete"><div class="entete-in">
-  <a class="marque" href="/site-plombier/"><b>Rémi Cabanel</b><span>Plombier à Castres depuis 2014</span></a>
-</div></header>
-<main class="introuvable">
+<body class="p404" id="haut">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="entete-in">
+    <a class="marque" href="/site-plombier/"><b>Rémi Cabanel</b><span>Plombier à Castres depuis 2014</span></a>
+    <nav class="nav-large" aria-label="Navigation principale">
+      <a href="/site-plombier/#panne">Pannes et prix</a>
+      <a href="/site-plombier/#tarifs">Tarifs</a>
+      <a href="/site-plombier/#communes">Communes et horaires</a>
+      <a href="/site-plombier/#bains">Salles de bains</a>
+      <a href="/site-plombier/#avis">Avis</a>
+      <a class="nav-tel" href="tel:+33536492714">05 36 49 27 14</a>
+    </nav>
+    <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/site-plombier/#panne">Pannes et prix</a>
+    <a href="/site-plombier/#fuite">Ça coule en ce moment</a>
+    <a href="/site-plombier/#tarifs">Tarifs</a>
+    <a href="/site-plombier/#communes">Communes et horaires</a>
+    <a href="/site-plombier/#bains">Salles de bains</a>
+    <a href="/site-plombier/#avis">Avis</a>
+    <a class="menu-devis" href="/site-plombier/#devis">Demander un devis</a>
+  </nav>
+</header>
+<main class="introuvable" id="contenu">
   <div class="pan" aria-hidden="true"><i></i><i></i><i></i><i class="demi4"></i><i class="vide"><img src="/site-plombier/images/tuyau-bouche.webp" width="576" height="216" alt=""></i><i></i><i class="demi4"></i><i></i><i></i><i></i></div>
   <div class="introuvable-texte">
     <h1>Il n’y a rien derrière ce carreau.</h1>
@@ -29,5 +50,10 @@
     <p class="demo">Site de démonstration conçu par Vitrine &amp; Co.</p>
   </div>
 </main>
+<nav class="barre" aria-label="Contact rapide">
+  <a class="barre-appel" href="tel:+33536492714">Appeler</a>
+  <a class="barre-devis" href="/site-plombier/#devis">Devis</a>
+  <button class="barre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</nav>
 </body>
 </html>

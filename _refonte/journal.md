@@ -44,3 +44,23 @@ Objectif : note du plombier ≥ Piston Noir dans la même session de jugement, e
 - **Corrections retenues pour le tour 3 :** menu accessible pendant le défilement, page mobile raccourcie, horaires remontés, majorations en tableau, section des avis retravaillée, statut de midi.
 - **Note de méthode :** l'iconographe a lu quelques fichiers publics d'autres dépôts GitHub pour retrouver des auteurs de photos. C'était hors du périmètre prévu. Rien n'y a été modifié et ces noms ne sont pas repris sur le site.
 
+## Tour 3 : même direction, brief v3
+
+| Critère | Note |
+|---|---|
+| 1. Première impression | 8 |
+| 2. Confiance | 6 |
+| 3. Effet IA | 9 |
+| 4. Sur-mesure | 9 |
+| 5. Beauté | 8 |
+| 6. Style et cohérence | 9 |
+| 7. Praticité | 9 |
+| 8. Mobile | 9 |
+| 9. Textes | 9 |
+| 10. Technique | 8 |
+| **Total** | **84/100** |
+
+- **Décision :** la boucle s'arrête, l'objectif est atteint avec 6 points de marge. On passe au juge final.
+- **Raison :** ce qui manque encore (visage de l'artisan, vrais chantiers, envoi direct) dépend de vraies données, pas d'un tour de plus.
+- **Retouches avant le juge :** preuve de prix et d'assurance dans le premier écran, « Devis » dans la navigation desktop, bouton SMS masqué sur ordinateur, message d'erreur du téléphone vide, vides des panneaux desktop.
+

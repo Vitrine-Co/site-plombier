@@ -36,9 +36,9 @@
     <nav class="nav-large" aria-label="Navigation principale">
       <a href="#panne">Pannes et prix</a>
       <a href="#tarifs">Tarifs</a>
+      <a href="#communes">Communes et horaires</a>
       <a href="#bains">Salles de bains</a>
       <a href="#avis">Avis</a>
-      <a href="#communes">Communes et horaires</a>
       <a class="nav-tel" href="tel:+33536492714">05 36 49 27 14</a>
     </nav>
     <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -47,9 +47,9 @@
     <a href="#panne">Pannes et prix</a>
     <a href="#fuite">Ça coule en ce moment</a>
     <a href="#tarifs">Tarifs</a>
+    <a href="#communes">Communes et horaires</a>
     <a href="#bains">Salles de bains</a>
     <a href="#avis">Avis</a>
-    <a href="#communes">Communes et horaires</a>
     <a class="menu-devis" href="#devis">Demander un devis</a>
   </nav>
 </header>
@@ -191,41 +191,67 @@
       <table class="tarif"><caption>Au temps passé</caption><tbody><tr><th scope="row"><span class="nc">Main-d’œuvre</span>, première heure</th><td>58 €</td></tr><tr><th scope="row">Quart d’heure suivant</th><td>14,50 €</td></tr><tr><th scope="row">Déplacement, Castres et 15 km autour</th><td>35 €</td></tr><tr><th scope="row">Déplacement, Mazamet, Puylaurens, Réalmont, Revel</th><td>45 €</td></tr></tbody></table>
       <table class="tarif"><caption>Au forfait, déplacement compris</caption><tbody><tr><th scope="row">Débouchage au furet</th><td>120 €</td></tr><tr><th scope="row">Mécanisme de chasse d’eau, fourni et posé</th><td>130 €</td></tr><tr><th scope="row">Groupe de sécurité de <span class="nc">chauffe-eau</span>, fourni et posé</th><td>145 €</td></tr><tr><th scope="row">Recherche de fuite</th><td>190 €</td></tr><tr><th scope="row"><span class="nc">Chauffe-eau</span> électrique mural de 200 litres, posé</th><td>890 €</td></tr></tbody></table>
       <p class="petit">À plus de 15 km de Castres, ajoutez 10 € aux forfaits.</p>
+      <table class="tarif majoration"><caption>Soir, <span class="nc">week-end</span>, jours fériés</caption><thead><tr><td></td><th scope="col">L’heure</th><th scope="col">Un forfait</th></tr></thead><tbody><tr><th scope="row"><span class="nc">7 h – 8 h</span>, <span class="nc">18 h 30 – 21 h</span>, samedi <span class="nc">après-midi</span></th><td>75,40 €</td><td>+ 17 €</td></tr><tr><th scope="row">Dimanche et jours fériés</th><td>87 €</td><td>+ 29 €</td></tr></tbody></table>
+      <p class="petit">Déplacement et pièces ne changent pas. Si ça peut attendre lundi, je vous le dirai.</p>
     </div>
-    <div class="tarifs-bas">
-      <div class="majoration">
-        <h3>Soir, <span class="nc">week-end</span>, jours fériés</h3>
-        <p>La <span class="nc">main-d’œuvre</span> augmente de 30 % de 7 h à 8 h, de 18 h 30 à 21 h et le samedi après-midi, de 50 % le dimanche et les jours fériés. L’heure du dimanche revient donc à 87 €.</p>
-        <p>Un forfait coûte alors 17 € de plus au premier tarif, 29 € au second. Un débouchage le dimanche : 149 €. Le déplacement et les pièces ne changent pas. Si ça peut attendre lundi, je vous le dirai.</p>
-      </div>
-      <div class="gratuit">
-        <h3>Ce que je ne facture pas</h3>
-        <ul class="liste">
-          <li>Le devis et la visite pour l’établir, même si vous ne donnez pas suite.</li>
-          <li>Le conseil au téléphone, même quand il vous évite ma visite.</li>
-          <li>Le stationnement et le temps passé à chercher votre rue.</li>
-          <li>L’évacuation de l’ancien appareil.</li>
-          <li>Le carreau que je casse en trop.</li>
-        </ul>
-      </div>
+    <div class="gratuit">
+      <h3>Ce que je ne facture pas</h3>
+      <ul class="liste">
+        <li>Le devis et la visite pour l’établir, même si vous ne donnez pas suite.</li>
+        <li>Le conseil au téléphone, même quand il vous évite ma visite.</li>
+        <li>Le stationnement et le temps passé à chercher votre rue.</li>
+        <li>L’évacuation de l’ancien appareil.</li>
+        <li>Le carreau que je casse en trop.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="bains">
+<section class="section" id="communes">
+  <div class="conteneur communes">
+    <div>
+      <h2>Où je viens, et en combien de temps</h2>
+      <p>Délais en cas de fuite, le temps de finir ce que j’ai en main et de faire la route. Au téléphone, je vous donne l’heure réelle.</p>
+      <ul class="pan-communes" role="list" aria-label="Délai d’arrivée en cas de fuite, par commune">
+        <li class="rang seul"><b id="delai-1">45 min</b><ul role="list" aria-labelledby="delai-1"><li>Castres</li></ul></li>
+        <li class="rang"><b id="delai-2">1 h</b><ul role="list" aria-labelledby="delai-2"><li>Saïx</li><li>Navès</li><li>Labruguière</li><li>Roquecourbe</li><li>Cambounet-sur-le-Sor</li><li>Viviers-lès-Montagnes</li><li>Sémalens</li><li>Vielmur-sur-Agout</li><li>Soual</li></ul></li>
+        <li class="rang"><b id="delai-3">1 h 15</b><ul role="list" aria-labelledby="delai-3"><li>Mazamet</li><li>Aussillon</li><li>Puylaurens</li><li>Réalmont</li></ul></li>
+        <li class="rang seul"><b id="delai-4">1 h 30</b><ul role="list" aria-labelledby="delai-4"><li>Revel</li></ul></li>
+      </ul>
+      <p class="petit">Votre commune n’y est pas ? Appelez, on regarde la route ensemble.</p>
+    </div>
+    <div>
+      <h2>Horaires</h2>
+      <p class="statut" data-statut>Lundi au vendredi 8 h – 18 h 30, samedi 9 h – 12 h</p>
+      <dl class="horaires">
+        <div data-jours="semaine"><dt>Lundi au vendredi</dt><dd><span class="nc">8 h – 12 h,</span> <span class="nc">13 h 30 – 18 h 30</span></dd></div>
+        <div data-jours="samedi"><dt>Samedi</dt><dd>9 h – 12 h</dd></div>
+        <div data-jours="ferme"><dt>Dimanche et jours fériés</dt><dd>fermé</dd></div>
+        <div><dt>Fuites</dt><dd>7 h – 21 h, tous les jours</dd></div>
+      </dl>
+      <div class="atelier">
+      <p class="adresse"><b>Rémi Cabanel</b><br>9 rue des Faïenciers<br>81100 Castres</p>
+      <a class="btn eau" href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+des+Fa%C3%AFenciers%2C+81100+Castres" target="_blank" rel="noopener">Itinéraire<span class="invisible"> (Google Maps, nouvel onglet)</span></a>
+      </div>
+      <p class="petit">C’est l’atelier. Je suis souvent chez quelqu’un : appelez avant de passer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section blanc-fond" id="bains">
   <div class="conteneur bains">
+    <h2>Refaire la salle de bains sans vivre au chantier</h2>
+    <div class="bains-texte">
+      <p>Je remplace une baignoire, je déplace un lavabo, je reprends les arrivées d’eau et les évacuations. Pour le carrelage, je travaille avec un carreleur de Labruguière : deux devis séparés, un seul calendrier.</p>
+      <p>L’eau est coupée le matin et rendue le soir. Si un tuyau encastré doit être repris, j’ouvre au droit du raccord et je vous montre avant de refermer.</p>
+      <a class="lien" href="#devis" data-nature="Salle de bains complète">Demander un devis salle de bains</a>
+    </div>
     <figure class="bains-photos">
       <img class="b1" src="images/sdb-damier.webp" width="900" height="964" loading="lazy" decoding="async" alt="Petite salle de bains blanche au sol en damier noir et blanc, lavabo sur colonne.">
       <img class="b2" src="images/tubes-cuivre.webp" width="900" height="675" loading="lazy" decoding="async" alt="Deux tubes de cuivre neufs dans un mur ouvert, devant des lattes de bois.">
       <img class="b3" src="images/vasques-bois.webp" width="700" height="827" loading="lazy" decoding="async" alt="Deux vasques noires sur un meuble en bois, contre un mur vert-gris.">
       <figcaption>Photos d’illustration.</figcaption>
     </figure>
-    <h2>Refaire la salle de bains sans vivre au chantier</h2>
-    <div class="bains-texte">
-      <p>Je remplace une baignoire, je déplace un lavabo, je reprends les arrivées d’eau et les évacuations. Pour le carrelage, je travaille avec un carreleur de Labruguière : deux devis séparés, un seul calendrier.</p>
-      <p>L’eau est coupée le matin et rendue le soir. Si un tuyau encastré doit être repris, j’ouvre au droit du raccord et je vous montre avant de refermer.</p>
-      <a class="lien" href="#devis" data-nature="Salle de bains complète">Demander un devis pour une salle de bains</a>
-    </div>
   </div>
 </section>
 
@@ -233,14 +259,15 @@
   <div class="conteneur">
     <h2>Ce qu’ils en ont dit</h2>
     <p class="intro">Après chaque intervention, j’envoie un SMS pour savoir si ça tient. Voici six réponses.</p>
-    <figure class="avis-un avis-grand"><blockquote><p>« Il a cassé un carreau de la douche, un seul, et il avait raison sur l’endroit. Le précédent voulait ouvrir toute la cloison. »</p></blockquote><figcaption><b>Martine F.</b>, Castres, fuite encastrée, 08/12/2026</figcaption></figure>
-<div class="avis-suite">
+    <figure class="avis-grand"><div class="avis-carreau"><blockquote><p>« Il a cassé un carreau de la douche, un seul, et il avait raison sur l’endroit. Le précédent voulait ouvrir toute la cloison. »</p></blockquote><figcaption><b>Martine F.</b>, Castres, fuite encastrée, 08/12/2026</figcaption></div></figure>
+<div class="avis-suite" id="avis-suite">
 <figure class="avis-un"><blockquote><p>« Appelé un dimanche à 10 h, il était là à 11 h. Il m’a annoncé la majoration avant de prendre la route. 134 € avec la pièce, facture sur place. »</p></blockquote><figcaption><b>Julien P.</b>, Labruguière, fuite sous évier, 15/11/2026</figcaption></figure>
-<figure class="avis-un"><blockquote><p>« <span class="nc">Chauffe-eau</span> changé dans la matinée, vieux ballon emporté. Il a aussi trouvé pourquoi le disjoncteur sautait. »</p></blockquote><figcaption><b>Nadia B.</b>, Saïx, <span class="nc">chauffe-eau</span> 200 litres, 21/10/2026</figcaption></figure>
 <figure class="avis-un avis-haut"><blockquote><p>« Bon travail, mais le chantier a duré sept jours au lieu de cinq à cause d’un receveur livré fendu. Il a prévenu tout de suite et n’a rien facturé de plus. J’aurais quand même préféré cinq. »</p></blockquote><figcaption><b>Hervé et Colette M.</b>, Soual, baignoire remplacée par une douche, 18/09/2026</figcaption><div class="reponse"><p>« C’est exact. Depuis, j’ouvre les cartons à la livraison, pas le matin de la pose. »</p><p><b>Rémi</b></p></div></figure>
-<figure class="avis-un"><blockquote><p>« Il m’a fait fermer un robinet au téléphone et le problème était réglé. Il n’est même pas venu. »</p></blockquote><figcaption><b>Sandrine L.</b>, Mazamet, chasse d’eau, 02/07/2026</figcaption></figure>
-<figure class="avis-un"><blockquote><p>« Je loue deux gîtes. Il passe avant la saison, vérifie les groupes de sécurité et m’envoie des photos. C’est carré. »</p></blockquote><figcaption><b>Patrick D.</b>, Puylaurens, entretien annuel, 14/04/2026</figcaption></figure>
+<figure class="avis-un avis-plus" tabindex="-1"><blockquote><p>« <span class="nc">Chauffe-eau</span> changé dans la matinée, vieux ballon emporté. Il a aussi trouvé pourquoi le disjoncteur sautait. »</p></blockquote><figcaption><b>Nadia B.</b>, Saïx, <span class="nc">chauffe-eau</span> 200 litres, 21/10/2026</figcaption></figure>
+<figure class="avis-un avis-plus" tabindex="-1"><blockquote><p>« Il m’a fait fermer un robinet au téléphone et le problème était réglé. Il n’est même pas venu. »</p></blockquote><figcaption><b>Sandrine L.</b>, Mazamet, chasse d’eau, 02/07/2026</figcaption></figure>
+<figure class="avis-un avis-plus" tabindex="-1"><blockquote><p>« Je loue deux gîtes. Il passe avant la saison, vérifie les groupes de sécurité et m’envoie des photos. C’est carré. »</p></blockquote><figcaption><b>Patrick D.</b>, Puylaurens, entretien annuel, 14/04/2026</figcaption></figure>
 </div>
+    <button class="btn blanc voir-avis" type="button" aria-expanded="false" aria-controls="avis-suite">Lire les 3 autres avis</button>
   </div>
 </section>
 
@@ -260,35 +287,6 @@
       <h2>Avant d’acheter un adoucisseur</h2>
       <p>L’eau de Castres tourne autour de 11 degrés français, celle de Mazamet est encore plus douce, parfois sous 2 degrés. À ce niveau, un adoucisseur ne sert à rien, et une eau trop douce attaque les tuyaux métalliques.</p>
       <p>Si on veut vous en vendre un, <span class="nc">appelez-moi</span> avant. Je n’en vends pas, ça simplifie la conversation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section blanc-fond" id="communes">
-  <div class="conteneur communes">
-    <div>
-      <h2>Où je viens, et en combien de temps</h2>
-      <p>Délais en cas de fuite, le temps de finir ce que j’ai en main et de faire la route. Au téléphone, je vous donne l’heure réelle.</p>
-      <ul class="pan-communes" role="list" aria-label="Délai d’arrivée en cas de fuite, par commune">
-        <li class="rang seul"><b id="delai-1">45 min</b><ul role="list" aria-labelledby="delai-1"><li>Castres</li></ul></li>
-        <li class="rang"><b id="delai-2">1 h</b><ul role="list" aria-labelledby="delai-2"><li>Saïx</li><li>Navès</li><li>Labruguière</li><li>Roquecourbe</li><li>Cambounet-sur-le-Sor</li><li>Viviers-lès-Montagnes</li><li>Sémalens</li><li>Vielmur-sur-Agout</li><li>Soual</li></ul></li>
-        <li class="rang"><b id="delai-3">1 h 15</b><ul role="list" aria-labelledby="delai-3"><li>Mazamet</li><li>Aussillon</li><li>Puylaurens</li><li>Réalmont</li></ul></li>
-        <li class="rang seul"><b id="delai-4">1 h 30</b><ul role="list" aria-labelledby="delai-4"><li>Revel</li></ul></li>
-      </ul>
-      <p class="petit">Votre commune n’y est pas ? Appelez, on regarde la route ensemble.</p>
-    </div>
-    <div>
-      <h2>Horaires</h2>
-      <p class="statut" data-statut>Lundi au vendredi 8 h – 18 h 30, samedi 9 h – 12 h</p>
-      <dl class="horaires">
-        <div data-jours="semaine"><dt>Lundi au vendredi</dt><dd>8 h – 12 h, 13 h 30 – 18 h 30</dd></div>
-        <div data-jours="samedi"><dt>Samedi</dt><dd>9 h – 12 h</dd></div>
-        <div data-jours="ferme"><dt>Dimanche et jours fériés</dt><dd>fermé</dd></div>
-        <div><dt>Fuites</dt><dd>7 h – 21 h, tous les jours</dd></div>
-      </dl>
-      <p class="adresse"><b>Rémi Cabanel</b><br>9 rue des Faïenciers<br>81100 Castres</p>
-      <p class="petit">C’est l’atelier. Je suis souvent chez quelqu’un : appelez avant de passer.</p>
-      <a class="btn eau" href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+des+Fa%C3%AFenciers%2C+81100+Castres" target="_blank" rel="noopener">Itinéraire<span class="invisible"> (Google Maps, nouvel onglet)</span></a>
     </div>
   </div>
 </section>
@@ -317,12 +315,22 @@
       <div class="retour" id="retour" role="status" aria-live="polite" tabindex="-1"></div>
     </div>
     <div class="devis-cote">
-      <img src="images/evier-inox.webp" width="700" height="700" loading="lazy" decoding="async" alt="Évier en inox encastré et robinet noir sous une fenêtre.">
+      <h3>Plus rapide de vive voix</h3>
+      <p class="statut" data-statut>Lundi au vendredi 8 h – 18 h 30, samedi 9 h – 12 h</p>
       <ul class="coordonnees">
-        <li><span>Téléphone</span> <a href="tel:+33536492714">05 36 49 27 14</a></li>
+        <li class="c-tel"><span>Téléphone</span> <a href="tel:+33536492714">05 36 49 27 14</a></li>
         <li><span>SMS et photos</span> <a href="sms:+33639984163">06 39 98 41 63</a></li>
         <li><span>E-mail</span> <a href="mailto:contact@cabanel-plombier.fr">contact@cabanel-plombier.fr</a></li>
       </ul>
+      <div class="rappel">
+        <p>Si ça fuit, je suis là en :</p>
+        <dl>
+          <div><dt>45 min</dt><dd>à Castres</dd></div>
+          <div><dt>1 h</dt><dd>à 15 km autour</dd></div>
+          <div><dt>1 h 15</dt><dd>à Mazamet, Aussillon, Puylaurens, Réalmont</dd></div>
+          <div><dt>1 h 30</dt><dd>à Revel</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -377,6 +385,7 @@
 <nav class="barre" aria-label="Contact rapide">
   <a class="barre-appel" href="tel:+33536492714">Appeler</a>
   <a class="barre-devis" href="#devis">Devis</a>
+  <button class="barre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </nav>
 </body>
 </html>
