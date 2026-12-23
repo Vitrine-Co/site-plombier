@@ -100,7 +100,7 @@ Limite de la recherche : les 15 sites de `recherche.md` n'ont pas pu être ouver
 - **E-mail `contact@cabanel-plombier.fr` :** adresse inventée, domaine non vérifié. À remplacer avant de publier, sinon les messages des visiteurs partiraient vers une adresse que personne ne contrôle ici.
 - **Avis et données légales :** avis, SIRET, assureur, contrat et médiateur sont inventés. Seule la ligne du pied de page dit « site de démonstration », comme demandé. Le juge conseille de le signaler aussi près des avis et dans les mentions légales.
 - **Identité :** Rémi Cabanel et le 9 rue des Faïenciers sont fictifs (existence de la rue non vérifiée). Les numéros sont pris dans les plages que l'Arcep réserve à la fiction. La clé du SIRET est volontairement fausse.
-- **Photos :** ce sont des images Unsplash, signalées comme illustrations. Un portrait, un fourgon et de vrais chantiers feraient monter la note de confiance. Pages sources, licences et la plupart des auteurs restent à vérifier.
+- **Photos :** ce sont des images Unsplash, signalées comme illustrations. Un portrait, un fourgon et de vrais chantiers feraient monter la note de confiance. La licence Unsplash standard autorise l'usage commercial sans mention d'auteur, mais les pages des 6 photos n'ont pas pu être lues (contrôle anti-robot d'Unsplash). Auteurs et licence de chaque photo restent à vérifier dans un navigateur.
 - **À vérifier :** dureté de l'eau de Castres et de Mazamet (source : Selectra), et règles d'affichage des prix (arrêté du 24 janvier 2017).
 - **À essayer sur un vrai téléphone :** l'ouverture des boutons e-mail et SMS.
 
