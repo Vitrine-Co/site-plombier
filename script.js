@@ -5,8 +5,10 @@
    1. Créer une clé gratuite sur https://web3forms.com avec l'adresse
       qui doit recevoir les demandes.
    2. La coller ci-dessous à la place de VOTRE_CLE_WEB3FORMS.
-   Tant que ce texte est en place, rien n'est envoyé sur le réseau :
-   le visiteur est prévenu et garde sa saisie.
+   Tant que ce texte est en place, le site n'envoie rien lui-même :
+   deux boutons préparent l'e-mail ou le SMS dans la messagerie du
+   visiteur. Dès que la clé est collée, un seul bouton « Envoyer la
+   demande » apparaît et l'envoi passe par Web3Forms.
    ------------------------------------------------------------------ */
 const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
 
@@ -18,16 +20,7 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const large = matchMedia('(min-width: 900px)');
 
-  /* ---- Premier écran : le carreau se dépose une fois ---- */
-  const photo = $('.hero-photo');
-  if (photo) {
-    const jouer = () => photo.classList.add('joue');
-    const images = $$('img', photo).map(i => i.decode ? i.decode().catch(() => {}) : null);
-    Promise.race([Promise.all(images), new Promise(r => setTimeout(r, 2500))]).then(jouer);
-  }
-
   /* ---- Horaires et statut, à l'heure de Castres ---- */
-  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const HORAIRES = { semaine: [[480, 720], [810, 1110]], samedi: [[540, 720]], ferme: [] };
   const paris = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -56,13 +49,7 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     if (plage) return { type, ouvert: true, texte: `Ouvert jusqu’à ${heure(plage[1])}` };
     if (type === 'semaine' && min >= 720 && min < 810) return { type, texte: `Pause déjeuner, reprise à ${heure(810)}` };
     if (min >= 420 && min < 1260) return { type, texte: `Fermé, sauf pour les fuites jusqu’à ${heure(1260)}` };
-    for (let i = 0; i < 10; i++) {
-      const t = jour + i * 864e5, prochaine = HORAIRES[typeDeJour(t)].find(([a]) => i > 0 || a > min);
-      if (prochaine) {
-        const quand = i === 0 ? 'aujourd’hui' : i === 1 ? 'demain' : JOURS[new Date(t).getUTCDay()];
-        return { type, texte: `Fermé, ouvre ${quand} à ${heure(prochaine[0])}` };
-      }
-    }
+    return { type, texte: `Fermé, je décroche pour les fuites à ${heure(420)}` };
   }
   function afficherStatut() {
     const s = statut();
@@ -123,7 +110,8 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
       if (deja || large.matches) return;
       const bas = $('.detail', panneau(b)).getBoundingClientRect().bottom + 16;
       const depasse = bas - (innerHeight - $('.barre').offsetHeight);
-      const possible = b.getBoundingClientRect().top - 12;
+      const entete = $('.entete'), collant = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
+      const possible = b.getBoundingClientRect().top - 12 - collant;
       if (depasse > 0) scrollBy({ top: Math.min(depasse, possible), behavior: calme.matches ? 'instant' : 'smooth' });
     };
     carreaux.forEach(b => b.addEventListener('click', () => choisir(b)));
@@ -141,8 +129,18 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
   /* ---- Formulaire ---- */
   const form = $('#formulaire');
   if (!form) return;
-  const retour = $('#retour'), bouton = $('.envoyer', form), champs = form.elements;
+  const retour = $('#retour'), champs = form.elements;
+  const [bouton, boutonSms] = $$('.envoyer', form);
+  const enLigne = CLE_WEB3FORMS !== 'VOTRE_CLE' + '_WEB3FORMS';
   form.noValidate = true;
+  if (enLigne) {
+    $('#mode').hidden = true;
+    boutonSms.remove();
+    bouton.textContent = 'Envoyer la demande';
+  } else {
+    boutonSms.hidden = false;
+    $('.mode-sms').hidden = false;
+  }
 
   $$('[data-nature]').forEach(a => a.addEventListener('click', () => {
     champs.nature.value = a.dataset.nature.replace(/\u00a0/g, ' ');
@@ -177,8 +175,20 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
   const lien = (href, texte) => { const a = document.createElement('a'); a.href = href; a.textContent = texte; return a; };
   const TEL = `05${N}36${N}49${N}27${N}14`;
   const appel = () => lien('tel:+33536492714', TEL);
-  const courriel = (s, texte) => lien('mailto:contact@cabanel-plombier.fr?subject=' + encodeURIComponent(objet(s)) + '&body=' +
-    encodeURIComponent(`Nom : ${s.nom}\r\nTéléphone : ${s.telephone}\r\nCommune : ${s.commune}\r\nNature : ${s.nature}\r\n\r\n${s.message}`), texte);
+  const corps = s => `Nom : ${s.nom}\r\nTéléphone : ${s.telephone}\r\nCommune : ${s.commune}\r\nNature : ${s.nature}` + (s.message ? `\r\n\r\n${s.message.replace(/\r?\n/g, '\r\n')}` : '');
+  const courriel = (s, texte) => lien('mailto:contact@cabanel-plombier.fr?subject=' + encodeURIComponent(objet(s)) + '&body=' + encodeURIComponent(corps(s)), texte);
+  // « ?&body= » est la forme comprise à la fois par iOS et par Android.
+  const sms = s => lien('sms:+33639984163?&body=' + encodeURIComponent(corps(s).replace(/\r/g, '')), 'SMS');
+
+  function preparer(s, parSms) {
+    (parSms ? sms(s) : courriel(s, 'e-mail')).click();
+    const p = document.createElement('p'), b = document.createElement('b');
+    p.className = 'pret';
+    b.textContent = 'Votre messagerie s’ouvre avec le message prêt. Il ne part que si vous l’envoyez.';
+    p.append(b, ` Rien ne s’est ouvert${N}? Appelez le `, appel(), ' ou écrivez à contact@cabanel-plombier.fr. Votre texte est toujours là.');
+    retour.replaceChildren(p);
+    p.scrollIntoView({ block: 'nearest', behavior: calme.matches ? 'instant' : 'smooth' });
+  }
 
   function echec(s, titre, suite) {
     const p = document.createElement('p'), b = document.createElement('b');
@@ -207,8 +217,8 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     const faux = Object.keys(REGLES).filter(n => !verifier(champs[n]));
     if (faux.length) { champs[faux[0]].focus(); return; }
     const s = saisie();
-    if (CLE_WEB3FORMS === 'VOTRE_CLE' + '_WEB3FORMS') {
-      echec(s, 'L’envoi en ligne n’est pas encore en service.', 'Rien n’est parti, votre texte est toujours là.');
+    if (!enLigne) {
+      preparer(s, e.submitter === boutonSms);
       return;
     }
     bouton.disabled = true;
