@@ -18,7 +18,6 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const large = matchMedia('(min-width: 900px)');
 
   /* ---- Horaires et statut, à l'heure de Castres ---- */
   const HORAIRES = { semaine: [[480, 720], [810, 1110]], samedi: [[540, 720]], ferme: [] };
@@ -97,43 +96,34 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     $('.avis-plus').focus({ preventScroll: true });
   });
 
-  /* ---- La maison : toucher une pièce l'allume et ouvre sa fiche ---- */
-  const scene = $('.scene');
-  if (scene) {
-    const zones = $$('button.zone', scene), cadre = $('.hero-in');
-    const fiche = z => document.getElementById(z.getAttribute('aria-controls'));
-    const ouverte = () => zones.find(z => z.getAttribute('aria-expanded') === 'true');
-    const montrer = choisie => {
-      zones.forEach(z => {
-        z.setAttribute('aria-expanded', z === choisie);
-        fiche(z).classList.toggle('ouverte', z === choisie);
+  /* ---- La phrase : « J'ai une fuite sous l'évier à Castres » donne le prix, le délai et le geste ---- */
+  const phrase = $('#phrase'), choisi = { nature: '', commune: '' };
+  if (phrase) {
+    const panne = $('#ma-panne'), commune = $('#ma-commune'), hero = $('.hero');
+    const dire = () => {
+      const c = commune.selectedOptions[0], loin = 'loin' in c.dataset, id = 'p-' + panne.value;
+      [panne, commune].forEach(s => { s.previousElementSibling.textContent = s.selectedOptions[0].textContent; });
+      $$('.fiche').forEach(f => f.classList.toggle('montree', f.id === id));
+      // Au-delà de 15 km de Castres : 10 € de plus, sur le déplacement comme sur les forfaits.
+      $$('[data-pres]', hero).forEach(p => { p.textContent = loin ? p.dataset.loin : p.dataset.pres; });
+      $$('[data-delai-note]').forEach(n => {
+        n.textContent = c.value ? `environ pour être chez vous, de 7${N}h à 21${N}h, tous les jours` : 'pour savoir en combien de temps je peux être là, et le prix du déplacement';
+        n.previousElementSibling.textContent = c.value ? c.dataset.delai : 'Appelez';
       });
-      scene.classList.toggle('choisie', !!choisie);
-      cadre.classList.toggle('choisie-in', !!choisie);
-      $$('.piece', scene).forEach(p => p.classList.toggle('on', !!choisie && p.dataset.p === choisie.dataset.p));
+      $$('[data-panne]').forEach(b => b.setAttribute('aria-pressed', b.dataset.panne === panne.value));
+      $('#vers-devis').dataset.nature = document.getElementById(id).dataset.natureFiche;
+      choisi.commune = c.value;
     };
-    const fermer = () => { const z = ouverte(); montrer(null); if (z) z.focus({ preventScroll: true }); };
-    zones.forEach(z => z.addEventListener('click', () => {
-      if (z === ouverte()) { montrer(null); return; }
-      montrer(z);
-      if (large.matches) return;
-      // Petit écran : la fiche monte du bas, la pièce touchée reste visible au-dessus.
-      const haut = $('.entete').offsetHeight + 8, r = z.getBoundingClientRect();
-      const libre = innerHeight - fiche(z).offsetHeight - $('.barre').offsetHeight - 8;
-      const cible = Math.max(haut, Math.min(r.top, libre - r.height));
-      if (Math.abs(r.top - cible) > 2) scrollBy({ top: r.top - cible, behavior: calme.matches ? 'instant' : 'smooth' });
+    const choisir = () => { dire(); choisi.nature = $('#vers-devis').dataset.nature; $('.barre-devis').dataset.nature = choisi.nature; };
+    phrase.addEventListener('change', choisir);
+    phrase.addEventListener('submit', e => e.preventDefault());
+    $$('[data-panne]').forEach(b => b.addEventListener('click', () => {
+      panne.value = b.dataset.panne;
+      choisir();
+      // La réponse est au-dessus : on y remonte si elle est sortie de l'écran.
+      if (phrase.getBoundingClientRect().top < $('.entete').offsetHeight) phrase.scrollIntoView({ block: 'start', behavior: calme.matches ? 'instant' : 'smooth' });
     }));
-    $$('.fermer').forEach(x => x.addEventListener('click', fermer));
-    $$('.fiche .actions a').forEach(l => l.addEventListener('click', () => { if (l.hash) montrer(null); }));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ouverte()) fermer(); });
-    // Petit écran : la fiche se range dès que la maison sort de l'écran.
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !large.matches && ouverte()) montrer(null); }).observe(scene);
-    // « Devis » dans la barre reprend la panne de la fiche ouverte.
-    const versDevis = $('.barre-devis');
-    if (versDevis) versDevis.addEventListener('click', () => {
-      const z = ouverte();
-      if (z) { $('[data-nature]', fiche(z)).dispatchEvent(new Event('choix')); montrer(null); }
-    });
+    dire();
   }
 
   /* ---- Formulaire ---- */
@@ -155,11 +145,14 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     tactile.addEventListener('change', proposerSms);
   }
 
-  $$('[data-nature]').forEach(a => ['click', 'choix'].forEach(t => a.addEventListener(t, () => {
-    champs.nature.value = a.dataset.nature.replace(/\u00a0/g, ' ');
-    if (!champs.nature.value) champs.nature.value = a.dataset.nature;
+  // Un lien « devis » reprend la panne et la commune déjà choisies.
+  document.addEventListener('click', e => {
+    const l = e.target.closest('[data-nature]');
+    if (!l) return;
+    champs.nature.value = l.dataset.nature;
+    if (choisi.nature && choisi.commune && !champs.commune.value) champs.commune.value = choisi.commune;
     if (champs.nature.closest('.faux')) verifier(champs.nature);
-  })));
+  });
 
   const REGLES = {
     nom: c => c.value.trim().length > 1,

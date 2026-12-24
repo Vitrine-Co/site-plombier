@@ -117,11 +117,23 @@ Demande du client après mise en ligne : le design « carreau » n'est pas assez
 - **Contrôles faits :** aucun débordement de 320 à 1920 px, 7 fiches ouvertes à 8 tailles d'écran, clavier et Échap, version sans JavaScript, formulaire avec et sans clé (envoi intercepté, rien de réel envoyé), contrastes d'au moins 4,5 sur fond uni, 404.
 - **Limite :** à 320 x 568, la fiche « Plus d'eau chaude » recouvre 3 px du bas de la pièce.
 
+## Version retenue : « Laiton » et la phrase à compléter
+
+Le client a rejeté la maison dessinée (« les tuiles et tout, c'est pas beau »). Trois maquettes du premier écran lui ont été montrées : 1 Laiton, 2 La phrase, 3 Cuivre. Il aime la 1 et la 2, pas la 3. Le site réunit les deux. **Les sections « carreau » et « Ça fuit où ? » ci-dessus décrivent des versions abandonnées. Aucun juge indépendant n'a noté celle-ci.**
+
+- **Premier écran :** photo d'un vieux chauffe-eau en laiton sur mur vert, puis « J'ai *une fuite sous l'évier* à *Castres* ». Les deux choix donnent le prix, le délai si ça fuit, le geste et la durée. Une réglette montre les sept pannes et leurs prix.
+- **Prix selon la commune :** 10 € de plus à Mazamet, Aussillon, Puylaurens, Réalmont et Revel, comme dans les tarifs.
+- **Devis :** la panne et la commune choisies sont reportées dans le formulaire.
+- **Aucun dessin :** la carte des communes redevient une liste, le reste repose sur les photos et les lettres.
+- **Palette :** vert `#39443A`, sauge `#D3DBD3`, jour `#F5F7F4`, laiton `#E2B65A` (réservé en aplat aux boutons d'appel).
+- **Polices :** Young Serif et Instrument Sans, licence OFL, dans `fonts/`.
+- **Photos :** la licence Unsplash de chaque photo reste à vérifier dans un navigateur. Le chauffe-eau est un objet ancien, pas un appareil posé par Rémi ; sa plaque est en espagnol, à peine lisible.
+
 ## À reporter dans le Hub (non fait)
 
 Le Hub n'a pas été ouvert. Points à revoir une fois cette version publiée :
 
-- **Carte du site :** nom « Rémi Cabanel, plombier à Castres », vignette `partage.jpg` ou `_refonte/captures/1440-fold.webp`. Proposition de description : « Une maison en coupe : on touche la pièce qui fuit, on lit quoi faire et combien ça coûte. »
-- **`realisations/plombier-pro.html` :** nom, captures, palette et police ci-dessus, fonctions (pannes chiffrées, statut calculé, délais par commune, devis).
+- **Carte du site :** nom « Rémi Cabanel, plombier à Castres », vignette `partage.jpg`. Proposition de description : « On complète une phrase, on a le prix, le délai et le bon geste. »
+- **`realisations/plombier-pro.html` :** nom, captures, palette et polices ci-dessus, fonctions (prix par panne et par commune, statut calculé, devis).
 - **À retirer :** toute mention de l'animation Lottie, de Formspree, de « Plombier Pro » et de l'ancien slogan.
 - **Adresse du site :** inchangée.
