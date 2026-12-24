@@ -119,7 +119,7 @@ Demande du client après mise en ligne : le design « carreau » n'est pas assez
 
 ## Version retenue : « Laiton » et la phrase à compléter
 
-Le client a rejeté la maison dessinée (« les tuiles et tout, c'est pas beau »). Trois maquettes du premier écran lui ont été montrées : 1 Laiton, 2 La phrase, 3 Cuivre. Il aime la 1 et la 2, pas la 3. Le site réunit les deux. **Les sections « carreau » et « Ça fuit où ? » ci-dessus décrivent des versions abandonnées. Aucun juge indépendant n'a noté celle-ci.**
+Le client a rejeté la maison dessinée (« les tuiles et tout, c'est pas beau »). Trois maquettes du premier écran lui ont été montrées : 1 Laiton, 2 La phrase, 3 Cuivre. Il aime la 1 et la 2, pas la 3. Le site réunit les deux. **Les sections « carreau » et « Ça fuit où ? » ci-dessus décrivent des versions abandonnées. Notée par un juge neuf, voir plus bas.**
 
 - **Premier écran :** photo d'un vieux chauffe-eau en laiton sur mur vert, puis « J'ai *une fuite sous l'évier* à *Castres* ». Les deux choix donnent le prix, le délai si ça fuit, le geste et la durée. Une réglette montre les sept pannes et leurs prix.
 - **Prix selon la commune :** 10 € de plus à Mazamet, Aussillon, Puylaurens, Réalmont et Revel, comme dans les tarifs.
@@ -128,6 +128,13 @@ Le client a rejeté la maison dessinée (« les tuiles et tout, c'est pas beau �
 - **Palette :** vert `#39443A`, sauge `#D3DBD3`, jour `#F5F7F4`, laiton `#E2B65A` (réservé en aplat aux boutons d'appel).
 - **Polices :** Young Serif et Instrument Sans, licence OFL, dans `fonts/`.
 - **Photos :** la licence Unsplash de chaque photo reste à vérifier dans un navigateur. Le chauffe-eau est un objet ancien, pas un appareil posé par Rémi ; sa plaque est en espagnol, à peine lisible.
+
+## Juge de la version « Laiton » (24/12/2026, sites en ligne)
+
+Juge neuf, même grille, deux sites dans la même passe. **Plombier 79/100, Piston Noir 74/100.** Notes du plombier, critères 1 à 10 : 8, 6, 8, 8, 8, 8, 9, 8, 9, 7. Piston Noir : 7, 4, 8, 9, 7, 9, 8, 8, 8, 6.
+
+- **Corrigé ensuite, sans nouvelle notation :** plaque en espagnol effacée sur la photo, choix de la phrase plus visibles, fiche allégée, tableaux et aparté repliés sur téléphone (page de 12 146 à 10 905 px), prix sur une ligne, réglette en sept colonnes dès 900 px, numéro gaz plus facile à toucher.
+- **Non corrigé, décision du client :** clé d'envoi du formulaire, vraies photos, mention des avis fictifs près des avis (conseillée par le juge).
 
 ## À reporter dans le Hub (non fait)
 

@@ -61,6 +61,7 @@
   <div class="hero-in">
     <h1>Plombier <span>à Castres</span></h1>
     <p class="statut" data-statut>Lundi au vendredi 8 h – 18 h 30, samedi 9 h – 12 h</p>
+    <p class="invite" id="invite">Votre panne, votre commune :</p>
     <form class="phrase" id="phrase" aria-label="Votre panne et votre commune">
       J’ai <label class="choix"><span class="invisible">Votre panne</span><span class="mot" aria-hidden="true">une fuite sous l’évier</span><select id="ma-panne" autocomplete="off"><option value="evier">une fuite sous l’évier</option><option value="chauffe-eau">un chauffe-eau en panne</option><option value="bouche">une évacuation bouchée</option><option value="chasse">une chasse d’eau qui coule</option><option value="aureole">une tache au plafond</option><option value="robinet">un robinet qui goutte</option><option value="baignoire">une baignoire à changer</option></select></label>
       <label class="choix"><span class="invisible">Votre commune</span><span class="mot" aria-hidden="true">à Castres</span><select id="ma-commune" autocomplete="off"><option data-delai="45 min" value="Castres">à Castres</option><option data-delai="1 h" value="Cambounet-sur-le-Sor">à Cambounet-sur-le-Sor</option><option data-delai="1 h" value="Labruguière">à Labruguière</option><option data-delai="1 h" value="Navès">à Navès</option><option data-delai="1 h" value="Roquecourbe">à Roquecourbe</option><option data-delai="1 h" value="Saïx">à Saïx</option><option data-delai="1 h" value="Sémalens">à Sémalens</option><option data-delai="1 h" value="Soual">à Soual</option><option data-delai="1 h" value="Vielmur-sur-Agout">à Vielmur-sur-Agout</option><option data-delai="1 h" value="Viviers-lès-Montagnes">à Viviers-lès-Montagnes</option><option data-delai="1 h 15" data-loin value="Aussillon">à Aussillon</option><option data-delai="1 h 15" data-loin value="Mazamet">à Mazamet</option><option data-delai="1 h 15" data-loin value="Puylaurens">à Puylaurens</option><option data-delai="1 h 15" data-loin value="Réalmont">à Réalmont</option><option data-delai="1 h 30" data-loin value="Revel">à Revel</option><option value="">ailleurs dans le Tarn</option></select></label>
@@ -69,61 +70,81 @@
       <article class="fiche montree" id="p-evier" data-nature-fiche="Ça fuit sous l’évier">
         <h2>Ça fuit sous l’évier</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>Déplacement <span data-pres="35" data-loin="45">35</span> €, première heure 58 €. Un joint ou un flexible coûte entre 5 et 20 €.</span></p>
-          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour être chez vous, de 7 h à 21 h, tous les jours</span></p>
+          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>déplacement et première heure compris</span></p>
+          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour arriver, de 7 h à 21 h, 7 jours sur 7</span></p>
         </div>
         <p class="faire"><b>À faire tout de suite</b> <strong>Fermez les deux petits robinets sous l’évier.</strong> S’ils sont grippés, coupez au compteur. Une bassine, et on respire.</p>
-        <p class="duree"><b>Durée :</b> moins d’une heure en général.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">Déplacement <span data-pres="35" data-loin="45">35</span> €, première heure 58 €. Un joint ou un flexible coûte entre 5 et 20 €.</p>
+          <p class="duree"><b>Durée :</b> moins d’une heure en général.</p>
+        </details>
       </article>
       <article class="fiche" id="p-chauffe-eau" data-nature-fiche="Plus d’eau chaude">
         <h2>Plus d’eau chaude</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>Pour une réparation. <b>890 €</b> pour un <span class="nc">chauffe-eau</span> électrique mural de 200 litres neuf, posé, ancien emporté.</span></p>
+          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>déplacement et première heure compris</span></p>
         </div>
         <p class="faire"><b>À faire tout de suite</b> <strong>Regardez le disjoncteur du <span class="nc">chauffe-eau</span>.</strong> S’il a sauté, remontez-le une fois, pas deux.</p>
-        <p class="duree"><b>Durée :</b> diagnostic dans l’heure. S’il ne vaut pas la réparation, je vous le dis avant de l’ouvrir.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">Pour une réparation. <b>890 €</b> pour un <span class="nc">chauffe-eau</span> électrique mural de 200 litres neuf, posé, ancien emporté.</p>
+          <p class="duree"><b>Durée :</b> diagnostic dans l’heure. S’il ne vaut pas la réparation, je vous le dis avant de l’ouvrir.</p>
+        </details>
       </article>
       <article class="fiche" id="p-bouche" data-nature-fiche="C’est bouché">
         <h2>C’est bouché</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="120" data-loin="130">120</span> €</b> <span>Au furet, évier, douche ou WC, déplacement compris.</span></p>
+          <p class="prix"><b><span data-pres="120" data-loin="130">120</span> €</b> <span>déplacement compris</span></p>
         </div>
         <p class="faire"><b>À faire tout de suite</b> <strong>Pas de soude.</strong> Elle ronge les joints, et c’est moi qui la reçois en démontant. Essayez la ventouse, trop-plein bouché avec un chiffon.</p>
-        <p class="duree"><b>Durée :</b> une heure. Si le bouchon est dans la rue, je vous le dis et je ne facture que le déplacement.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">Au furet, pour un évier, une douche ou un WC.</p>
+          <p class="duree"><b>Durée :</b> une heure. Si le bouchon est dans la rue, je vous le dis et je ne facture que le déplacement.</p>
+        </details>
       </article>
       <article class="fiche" id="p-chasse" data-nature-fiche="La chasse d’eau coule sans arrêt">
         <h2>La chasse d’eau coule sans arrêt</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="130" data-loin="140">130</span> €</b> <span>Mécanisme neuf compris, tout posé.</span></p>
-          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour être chez vous, de 7 h à 21 h, tous les jours</span></p>
+          <p class="prix"><b><span data-pres="130" data-loin="140">130</span> €</b> <span>mécanisme neuf, pose et déplacement compris</span></p>
+          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour arriver, de 7 h à 21 h, 7 jours sur 7</span></p>
         </div>
         <p class="faire"><b>À faire tout de suite</b> <strong>Fermez le robinet sur le côté du réservoir.</strong> Vous pouvez encore tirer la chasse au seau.</p>
-        <p class="duree"><b>Durée :</b> 45 minutes.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="duree"><b>Durée :</b> 45 minutes.</p>
+        </details>
       </article>
       <article class="fiche" id="p-aureole" data-nature-fiche="Une auréole au mur ou au plafond">
         <h2>Une auréole au mur ou au plafond</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="190" data-loin="200">190</span> €</b> <span>La recherche de fuite, déplacement compris. J’en déduis la moitié si je fais la réparation.</span></p>
-          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour être chez vous, de 7 h à 21 h, tous les jours</span></p>
+          <p class="prix"><b><span data-pres="190" data-loin="200">190</span> €</b> <span>recherche de fuite, déplacement compris</span></p>
+          <p class="arrivee"><b><span data-delai>45 min</span></b> <span data-delai-note>environ pour arriver, de 7 h à 21 h, 7 jours sur 7</span></p>
         </div>
         <p class="faire"><b>À faire tout de suite</b> <strong>Fermez tous les robinets et relevez le compteur.</strong> S’il a tourné une heure après, un tuyau d’eau fuit : coupez l’arrivée générale. Sinon, je regarderai du côté d’une évacuation, d’un joint ou du toit.</p>
-        <p class="duree"><b>Durée :</b> une à deux heures. J’écoute, je mesure, et je n’ouvre qu’ensuite.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">J’en déduis la moitié si je fais la réparation.</p>
+          <p class="duree"><b>Durée :</b> une à deux heures. J’écoute, je mesure, et je n’ouvre qu’ensuite.</p>
+        </details>
       </article>
       <article class="fiche" id="p-robinet" data-nature-fiche="Un robinet goutte">
         <h2>Un robinet goutte</h2>
         <div class="faits">
-          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>Une cartouche coûte entre 15 et 40 €. Si vous avez déjà acheté le robinet neuf, je le pose au même tarif.</span></p>
+          <p class="prix"><b><span data-pres="93" data-loin="103">93</span> € + la pièce</b> <span>déplacement et première heure compris</span></p>
         </div>
         <p class="faire"><b>À faire en attendant</b> <strong>Fermez l’arrivée sous le lavabo entre deux usages.</strong> Rien ne presse, mais un <span class="nc">goutte-à-goutte</span> peut perdre plus de 30 000 litres par an.</p>
-        <p class="duree"><b>Durée :</b> moins d’une heure.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">Une cartouche coûte entre 15 et 40 €. Si vous avez déjà acheté le robinet neuf, je le pose au même tarif.</p>
+          <p class="duree"><b>Durée :</b> moins d’une heure.</p>
+        </details>
       </article>
       <article class="fiche" id="p-baignoire" data-nature-fiche="La baignoire à remplacer par une douche">
         <h2>La baignoire à remplacer par une douche</h2>
         <div class="faits">
-          <p class="prix"><b>de 3 800 à 6 500 €</b> <span>Receveur, paroi et robinetterie posés. Carrelage à part.</span></p>
+          <p class="prix"><b>de 3 800 à 6 500 €</b> <span>tout posé, carrelage à part</span></p>
         </div>
         <p class="faire"><b>Pour commencer</b> <strong>Mesurez la baignoire et envoyez-moi deux photos par SMS.</strong> Cela suffit pour une première fourchette.</p>
-        <p class="duree"><b>Durée :</b> quatre à six jours, avec un WC utilisable chaque soir.</p>
+        <details class="plus" open><summary>Détail du prix et durée</summary>
+          <p class="detail">Receveur, paroi et robinetterie compris.</p>
+          <p class="duree"><b>Durée :</b> quatre à six jours, avec un WC utilisable chaque soir.</p>
+        </details>
       </article>
     </div>
     <div class="ligne-actions"><a class="btn laiton grand" href="tel:+33536492714">Appeler le 05 36 49 27 14</a><a class="lien" id="vers-devis" href="#devis">Demander un devis gratuit</a></div>
@@ -138,7 +159,7 @@
       <li><button type="button" data-panne="robinet" aria-pressed="false"><span>Robinet qui goutte</span> <b><span data-pres="93" data-loin="103">93</span> € + la pièce</b></button></li>
       <li><button type="button" data-panne="baignoire" aria-pressed="false"><span>Baignoire en douche</span> <b>dès 3 800 €</b></button></li>
     </ul>
-    <p>Prix TTC en journée. <a href="#tarifs">Soir et week-end</a></p>
+    <p>Prix TTC en journée. <a href="#majorations">Soir et week-end</a></p>
   </div>
 </section>
 
@@ -158,7 +179,7 @@
         <a class="btn laiton grand" href="tel:+33536492714">Appeler le 05 36 49 27 14</a>
         <a class="lien" href="sms:+33639984163">Envoyer une photo par SMS</a>
       </div>
-      <p class="petit">La nuit, je dors. L’eau coupée, une fuite attend 7 h. Pour une odeur de gaz, n’attendez personne : sortez et appelez le <a href="tel:0800473333">0 800 47 33 33</a>, gratuit, jour et nuit.</p>
+      <p class="petit">La nuit, je dors. L’eau coupée, une fuite attend 7 h. Pour une odeur de gaz, n’attendez personne : sortez et appelez le <a class="gaz" href="tel:0800473333">0 800 47 33 33</a>, gratuit, jour et nuit.</p>
     </div>
   </div>
 </section>
@@ -170,8 +191,8 @@
       <p>Prix TTC, avec la TVA à 10 % des logements de plus de deux ans. Au-delà de la première heure, je compte par quart d’heure. Le devis est gratuit, déplacement compris, et je ne commence rien sans votre accord écrit.</p>
     </div>
     <div class="t-forfait"><table class="tarif"><caption>Au forfait, déplacement compris</caption><tbody><tr><th scope="row">Débouchage au furet</th><td>120 €</td></tr><tr><th scope="row">Mécanisme de chasse d’eau, fourni et posé</th><td>130 €</td></tr><tr><th scope="row">Groupe de sécurité de <span class="nc">chauffe-eau</span>, fourni et posé</th><td>145 €</td></tr><tr><th scope="row">Recherche de fuite</th><td>190 €</td></tr><tr><th scope="row"><span class="nc">Chauffe-eau</span> électrique mural de 200 litres, posé</th><td>890 €</td></tr></tbody></table><p class="petit">À plus de 15 km de Castres, ajoutez 10 € aux forfaits.</p></div>
-    <div class="t-temps"><table class="tarif"><caption>Au temps passé</caption><tbody><tr><th scope="row"><span class="nc">Main-d’œuvre</span>, première heure</th><td>58 €</td></tr><tr><th scope="row">Quart d’heure suivant</th><td>14,50 €</td></tr><tr><th scope="row">Déplacement, Castres et 15 km autour</th><td>35 €</td></tr><tr><th scope="row">Déplacement, Mazamet, Puylaurens, Réalmont, Revel</th><td>45 €</td></tr></tbody></table></div>
-    <div class="t-major"><table class="tarif majoration"><caption>Soir, <span class="nc">week-end</span>, jours fériés</caption><thead><tr><td></td><th scope="col">L’heure</th><th scope="col">Un forfait</th></tr></thead><tbody><tr><th scope="row"><span class="nc">7 h – 8 h</span>, <span class="nc">18 h 30 – 21 h</span>, samedi <span class="nc">après-midi</span></th><td>75,40 €</td><td>+ 17 €</td></tr><tr><th scope="row">Dimanche et jours fériés</th><td>87 €</td><td>+ 29 €</td></tr></tbody></table><p class="petit">Déplacement et pièces ne changent pas. Si ça peut attendre lundi, je vous le dirai.</p></div>
+    <details class="t-temps repli" open><summary>Au temps passé</summary><table class="tarif"><caption class="invisible">Au temps passé</caption><tbody><tr><th scope="row"><span class="nc">Main-d’œuvre</span>, première heure</th><td>58 €</td></tr><tr><th scope="row">Quart d’heure suivant</th><td>14,50 €</td></tr><tr><th scope="row">Déplacement, Castres et 15 km autour</th><td>35 €</td></tr><tr><th scope="row">Déplacement, Mazamet, Puylaurens, Réalmont, Revel</th><td>45 €</td></tr></tbody></table></details>
+    <details class="t-major repli" id="majorations" open><summary><span>Soir, <span class="nc">week-end</span>, jours fériés</span></summary><table class="tarif majoration"><caption class="invisible">Majorations</caption><thead><tr><td></td><th scope="col">L’heure</th><th scope="col">Un forfait</th></tr></thead><tbody><tr><th scope="row"><span class="nc">7 h – 8 h</span>, <span class="nc">18 h 30 – 21 h</span>, samedi <span class="nc">après-midi</span></th><td>75,40 €</td><td>+ 17 €</td></tr><tr><th scope="row">Dimanche et jours fériés</th><td>87 €</td><td>+ 29 €</td></tr></tbody></table><p class="petit">Déplacement et pièces ne changent pas. Si ça peut attendre lundi, je vous le dirai.</p></details>
     <div class="gratuit">
       <h3>Ce que je ne facture pas</h3>
       <ul class="liste">
@@ -262,11 +283,10 @@
       <img src="images/chauffe-eau-pince.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Une main serre un raccord à la pince multiprise, au-dessus d’un ballon d’eau chaude.">
       <figcaption>Photo d’illustration.</figcaption>
     </figure>
-    <div class="remi-2">
-      <h2>Avant d’acheter un adoucisseur</h2>
+    <details class="remi-2 repli" open><summary><h2>Avant d’acheter un adoucisseur</h2></summary>
       <p>L’eau de Castres tourne autour de 11 degrés français, celle de Mazamet est encore plus douce, parfois sous 2 degrés. À ce niveau, un adoucisseur ne sert à rien, et une eau trop douce attaque les tuyaux métalliques.</p>
       <p>Si on veut vous en vendre un, <span class="nc">appelez-moi</span> avant. Je n’en vends pas, ça simplifie la conversation.</p>
-    </div>
+    </details>
   </div>
 </section>
 

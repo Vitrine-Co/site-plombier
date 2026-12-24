@@ -96,6 +96,17 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
     $('.avis-plus').focus({ preventScroll: true });
   });
 
+  /* ---- Téléphone : les compléments sont repliés ; ordinateur : toujours ouverts ---- */
+  const etroit = matchMedia('(max-width: 599px)'), replis = $$('.repli, .plus');
+  const replier = () => replis.forEach(d => {
+    d.open = !etroit.matches;
+    $('summary', d).tabIndex = etroit.matches ? 0 : -1;
+  });
+  replier();
+  etroit.addEventListener('change', replier);
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#majorations"]')) $('#majorations').open = true; });
+  if (location.hash === '#majorations' && $('#majorations')) $('#majorations').open = true;
+
   /* ---- La phrase : « J'ai une fuite sous l'évier à Castres » donne le prix, le délai et le geste ---- */
   const phrase = $('#phrase'), choisi = { nature: '', commune: '' };
   if (phrase) {
@@ -107,7 +118,7 @@ const CLE_WEB3FORMS = 'VOTRE_CLE_WEB3FORMS';
       // Au-delà de 15 km de Castres : 10 € de plus, sur le déplacement comme sur les forfaits.
       $$('[data-pres]', hero).forEach(p => { p.textContent = loin ? p.dataset.loin : p.dataset.pres; });
       $$('[data-delai-note]').forEach(n => {
-        n.textContent = c.value ? `environ pour être chez vous, de 7${N}h à 21${N}h, tous les jours` : 'pour savoir en combien de temps je peux être là, et le prix du déplacement';
+        n.textContent = c.value ? `environ pour arriver, de 7${N}h à 21${N}h, 7${N}jours sur${N}7` : 'pour savoir en combien de temps je peux être là, et le prix du déplacement';
         n.previousElementSibling.textContent = c.value ? c.dataset.delai : 'Appelez';
       });
       $$('[data-panne]').forEach(b => b.setAttribute('aria-pressed', b.dataset.panne === panne.value));
